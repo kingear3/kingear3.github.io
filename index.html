@@ -29,7 +29,7 @@
       --tag-bg: #edeae4;
       --tag-text: #4a4842;
       --nav-h: 52px;
-      --max-w: 780px;
+      --max-w: 900px;
       --card-bg: #ffffff;
     }
 
@@ -136,6 +136,9 @@
     .news-list strong {
       color: var(--text);
       font-weight: 500;
+    }
+
+    .news-list li > strong:first-child {
       margin-right: 4px;
     }
 
@@ -373,6 +376,96 @@
       color: #2e6e30;
     }
 
+    /* PROJECTS */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+      align-items: start;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .proj-logo {
+      width: 80px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .proj-logo img {
+      max-width: 72px;
+      max-height: 56px;
+      object-fit: contain;
+    }
+
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .proj-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .proj-role {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .proj-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .proj-desc {
+      font-size: 13.8px;
+      color: #4a4845;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    .proj-achieve {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    .proj-achieve a {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .proj-achieve a:hover {
+      text-decoration: underline;
+    }
+
     /* PATENTS */
     .patent-list {
       display: flex;
@@ -437,7 +530,7 @@
       text-decoration: none;
     }
 
-    .tl-org:hover {
+    a.tl-org:hover {
       color: var(--accent);
     }
 
@@ -509,8 +602,42 @@
     }
 
     @media (max-width: 600px) {
+      nav {
+        gap: 16px;
+      }
+
+      .nav-name {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        gap: 18px;
+        min-width: 0;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
       #about {
         grid-template-columns: 1fr;
+      }
+
+      .proj-head {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .project-item {
+        grid-template-columns: 1fr;
+      }
+
+      .project-item .proj-logo {
+        display: none;
       }
 
       .pub-item-intl {
@@ -546,6 +673,7 @@
     <a href="#about" class="nav-name">Joonhee Lim</a>
     <ul class="nav-links">
       <li><a href="#news">News</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#service">Academic Service</a></li>
@@ -562,16 +690,12 @@
           <a href="https://axelab.kaist.ac.kr/index.php"
             target="_blank"
             rel="noopener noreferrer"
-            style="color: var(--accent);">
-            <strong style="color: var(--accent);">AXE Lab</strong>
-          </a>,
+            style="color: var(--accent);"><strong style="color: var(--accent);">AXE Lab</strong></a>,
           advised by
           <a href="https://scholar.google.co.kr/citations?user=5DUOqDwZ97gC&hl=en"
             target="_blank"
             rel="noopener noreferrer"
-            style="color: var(--accent);">
-            Prof. Dongsuk Kum
-          </a>.
+            style="color: var(--accent);">Prof. Dongsuk Kum</a>.
         </p>
 
         <p>
@@ -585,30 +709,22 @@
           <a href="mailto:kingear3@kaist.ac.kr"
             target="_blank"
             rel="noopener noreferrer"
-            class="hero-link">
-            kingear3@kaist.ac.kr
-          </a>
+            class="hero-link">kingear3@kaist.ac.kr</a>
 
           <a href="https://scholar.google.co.kr/citations?user=7t8CjooAAAAJ&hl=en"
             target="_blank"
             rel="noopener noreferrer"
-            class="hero-link">
-            Google Scholar
-          </a>
+            class="hero-link">Google Scholar</a>
 
           <a href="https://www.linkedin.com/in/joonhee-lim-7a8597239"
             target="_blank"
             rel="noopener noreferrer"
-            class="hero-link">
-            LinkedIn
-          </a>
+            class="hero-link">LinkedIn</a>
 
           <a href="https://jhrobotics.tistory.com/"
             target="_blank"
             rel="noopener noreferrer"
-            class="hero-link">
-            Tech Blog
-          </a>
+            class="hero-link">Tech Blog</a>
         </div>
       </div>
 
@@ -633,7 +749,7 @@
           was granted as <strong>US Patent 12,679,347</strong>.
         </li>
 
-        <li><strong>[2026.06]</strong> Three papers ("PlanRL...", "NPPC...", and "Continual Reinforcement Learning Framework...") will be
+        <li><strong>[2026.06]</strong> Three papers ("PlanRL...", "NPPC...", and "Continual Reinforcement Learning Framework...") were
           presented at <strong>IEEE/RSJ IROS 2026</strong>.
         </li>
 
@@ -641,9 +757,7 @@
           "<a href="https://ieeexplore.ieee.org/abstract/document/11460135"
               target="_blank"
               rel="noopener noreferrer"
-              style="color: inherit; text-decoration: none;">
-            Reaction-Uncertainty-Aware Motion Planning for Interactive Driving...
-          </a>"
+              style="color: inherit; text-decoration: none;">Reaction-Uncertainty-Aware Motion Planning for Interactive Driving...</a>"
           was accepted for publication in <strong>IEEE Access</strong>.
         </li>
 
@@ -651,6 +765,75 @@
           accepted for publication in <strong>IEEE RA-L</strong>.
         </li>
       </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Research Projects</h2>
+      <div class="project-list">
+        <div class="project-item">
+          <div class="proj-logo"><img src="logos/nvidia_logo.png" alt="NVIDIA"></div>
+          <div class="proj-body">
+            <div class="proj-head">
+              <div class="proj-title">NVIDIA AlpaSim E2E Closed-Loop Challenge (Physical AI AV Track)</div>
+              <div class="proj-role">Team Lead</div>
+            </div>
+            <div class="proj-meta">Sep. 2026 – Nov. 2026 · International Competition</div>
+            <div class="proj-desc">Developed a data-to-policy pipeline for a safe closed-loop end-to-end autonomous driving model.</div>
+            <div class="proj-achieve">NVIDIA Innovation Award · arXiv 2026 <a href="https://arxiv.org/abs/2611.30511" target="_blank" rel="noopener noreferrer">[Technical Report]</a> <a href="https://youtu.be/x8S4-JkNH5U" target="_blank" rel="noopener noreferrer">[Video]</a></div>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-logo"><img src="logos/nrf_logo.png" alt="NRF"></div>
+          <div class="proj-body">
+            <div class="proj-head">
+              <div class="proj-title">Research on Efficient End-to-End Autonomous Driving Technologies through World Model-based Simulator and Real-World Validation</div>
+              <div class="proj-role">Research Lead</div>
+            </div>
+            <div class="proj-meta">Mar. 2026 – Present · Government Project</div>
+            <div class="proj-desc">Reducing end-to-end driving&rsquo;s reliance on costly fleet data via world model-based simulation and RL.</div>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-logo"><img src="logos/hyundai_logo.png" alt="Hyundai Motor Company"></div>
+          <div class="proj-body">
+            <div class="proj-head">
+              <div class="proj-title">Sim-to-Real Transfer for Reinforcement Learning-based Collision Avoidance/Mitigation System (CAMS)</div>
+              <div class="proj-role">Research Lead</div>
+            </div>
+            <div class="proj-meta">Sep. 2024 – Sep. 2025 · Industry-Academia Project</div>
+            <div class="proj-desc">Developed a domain adaptation framework for sim-to-real transfer of RL-based driving policies.</div>
+            <div class="proj-achieve">IROS 2026 <a href="https://ieeexplore.ieee.org/document/11776882" target="_blank" rel="noopener noreferrer">[Paper]</a> <a href="https://youtu.be/x0WiWS1e7zQ" target="_blank" rel="noopener noreferrer">[Video]</a> · CVPR 2027 (under review)</div>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-logo"><img src="logos/hyundai_logo.png" alt="Hyundai Motor Company"></div>
+          <div class="proj-body">
+            <div class="proj-head">
+              <div class="proj-title">Integrated Scene Risk Prediction and RL-based Planning for Integrated Collision Avoidance/Mitigation System (CAMS)</div>
+              <div class="proj-role">Research Lead</div>
+            </div>
+            <div class="proj-meta">Jun. 2023 – Jun. 2024 · Industry-Academia Project</div>
+            <div class="proj-desc">Developed a continual RL framework that scales CAMS to new collision scenarios without forgetting.</div>
+            <div class="proj-achieve">RA-L 2026 <a href="https://ieeexplore.ieee.org/document/11457258" target="_blank" rel="noopener noreferrer">[Paper]</a> <a href="https://youtu.be/Kg_Ewv080dU" target="_blank" rel="noopener noreferrer">[Video]</a> · KSAE 2025 Best Oral Presentation Award <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12278787" target="_blank" rel="noopener noreferrer">[Paper]</a></div>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-logo"><img src="logos/hyundai_logo.png" alt="Hyundai Motor Company"></div>
+          <div class="proj-body">
+            <div class="proj-head">
+              <div class="proj-title">Integrated Scene Risk Prediction and MPC-based Planning for Integrated Collision Avoidance/Mitigation System (CAMS)</div>
+              <div class="proj-role">Research Lead</div>
+            </div>
+            <div class="proj-meta">Jun. 2022 – May 2023 · Industry-Academia Project</div>
+            <div class="proj-desc">Developed an RL-based trajectory planner for a collision avoidance and mitigation system.</div>
+            <div class="proj-achieve">ICRA 2024 <a href="https://ieeexplore.ieee.org/abstract/document/10611155" target="_blank" rel="noopener noreferrer">[Paper]</a> <a href="https://youtu.be/v5V3Yz9gPRc" target="_blank" rel="noopener noreferrer">[Video]</a></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="publications">
@@ -663,9 +846,7 @@
           <div class="pub-thumb" style="font-weight: 500; font-size: 12px;">Under<br>Review</div>
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://arxiv.org/abs/2609.17728" target="_blank" rel="noopener noreferrer">
-                RAF-VLA: Representation Alignment with the Future for End-to-End Autonomous Driving
-              </a>
+              <a href="https://arxiv.org/abs/2609.17728" target="_blank" rel="noopener noreferrer">RAF-VLA: Representation Alignment with the Future for End-to-End Autonomous Driving</a>
             </div>
             <div class="pub-authors">Dogun Kim, Yongjae Lee, <strong>Joonhee Lim</strong>, Yeina Lee, Junhyeok Park, Moogeun Park, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>Under Review</div>
@@ -678,9 +859,7 @@
           </div>
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://ieeexplore.ieee.org/document/11776882" target="_blank" rel="noopener noreferrer">
-                PlanRL: A Trajectory Planning Architecture for Reinforcement Learning-based Driving Experts
-              </a>
+              <a href="https://ieeexplore.ieee.org/document/11776882" target="_blank" rel="noopener noreferrer">PlanRL: A Trajectory Planning Architecture for Reinforcement Learning-based Driving Experts</a>
             </div>
             <div class="pub-authors"><strong>Joonhee Lim</strong><sup>†</sup>, Yongjae Lee<sup>†</sup>, Jangho Shin, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>IEEE/RSJ IROS 2026</div>
@@ -693,9 +872,7 @@
           </div>
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://ieeexplore.ieee.org/abstract/document/11460135" target="_blank" rel="noopener noreferrer">
-                Reaction-Uncertainty-Aware Motion Planning for Interactive Driving via Conditional Multi-modal Motion Prediction
-              </a>
+              <a href="https://ieeexplore.ieee.org/abstract/document/11460135" target="_blank" rel="noopener noreferrer">Reaction-Uncertainty-Aware Motion Planning for Interactive Driving via Conditional Multi-modal Motion Prediction</a>
             </div>
             <div class="pub-authors">Hanbin Jang, <strong>Joonhee Lim</strong>, Abi Rahman Syamil, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-journal">Journal</span>IEEE Access 2026</div>
@@ -708,9 +885,7 @@
           </div>
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://ieeexplore.ieee.org/document/11457258" target="_blank" rel="noopener noreferrer">
-                Continual Reinforcement Learning Framework for Scalable Collision Avoidance and Mitigation System With Packing Strategy
-              </a>
+              <a href="https://ieeexplore.ieee.org/document/11457258" target="_blank" rel="noopener noreferrer">Continual Reinforcement Learning Framework for Scalable Collision Avoidance and Mitigation System With Packing Strategy</a>
             </div>
             <div class="pub-authors"><strong>Joonhee Lim</strong>, Jangho Shin, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-journal">Journal</span>IEEE RA-L 2026</div>
@@ -723,9 +898,7 @@
           </div>
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://ieeexplore.ieee.org/document/11393633" target="_blank" rel="noopener noreferrer">
-                NPPC: Neural Parametric Planning Cost for End-to-End Autonomous Driving
-              </a>
+              <a href="https://ieeexplore.ieee.org/document/11393633" target="_blank" rel="noopener noreferrer">NPPC: Neural Parametric Planning Cost for End-to-End Autonomous Driving</a>
             </div>
             <div class="pub-authors">Abi Rahman Syamil, <strong>Joonhee Lim</strong>, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-journal">Journal</span>IEEE RA-L 2026</div>
@@ -738,9 +911,7 @@
           </div>
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://ieeexplore.ieee.org/document/11301336" target="_blank" rel="noopener noreferrer">
-                Shape-Aware End-to-End Robot Navigation with 3D Point Clouds via Sparse Convolution and Batch Normalization for Enhanced Training Efficiency
-              </a>
+              <a href="https://ieeexplore.ieee.org/document/11301336" target="_blank" rel="noopener noreferrer">Shape-Aware End-to-End Robot Navigation with 3D Point Clouds via Sparse Convolution and Batch Normalization for Enhanced Training Efficiency</a>
             </div>
             <div class="pub-authors">Kangchan Roh, <strong>Joonhee Lim</strong>, Byungjin Ko, and Taejoon Park</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>ICCAS 2025</div>
@@ -753,9 +924,7 @@
           </div>
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://ieeexplore.ieee.org/document/11246246" target="_blank" rel="noopener noreferrer">
-                REOcc: Camera-Radar Fusion with Radar Feature Enrichment for 3D Occupancy Prediction
-              </a>
+              <a href="https://ieeexplore.ieee.org/document/11246246" target="_blank" rel="noopener noreferrer">REOcc: Camera-Radar Fusion with Radar Feature Enrichment for 3D Occupancy Prediction</a>
             </div>
             <div class="pub-authors">Chaehee Song, Sanmin Kim, Hyeonjun Jeong, Juyeb Shin, <strong>Joonhee Lim</strong>, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>IEEE/RSJ IROS 2025</div>
@@ -768,9 +937,7 @@
           </div>
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://ieeexplore.ieee.org/abstract/document/10611155" target="_blank" rel="noopener noreferrer">
-                Learning Terminal State of the Trajectory Planner: Application for Collision Scenarios of Autonomous Vehicles
-              </a>
+              <a href="https://ieeexplore.ieee.org/abstract/document/10611155" target="_blank" rel="noopener noreferrer">Learning Terminal State of the Trajectory Planner: Application for Collision Scenarios of Autonomous Vehicles</a>
             </div>
             <div class="pub-authors"><strong>Joonhee Lim</strong>, Kibeom Lee, Jangho Shin, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>IEEE ICRA 2024</div>
@@ -783,9 +950,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                State-to-Latent Alignment for Closed-Loop Post-Training of End-to-End Driving Policies
-              </a>
+              State-to-Latent Alignment for Closed-Loop Post-Training of End-to-End Driving Policies
             </div>
             <div class="pub-authors">Saparkhan Kassymbekov, Abi Rahman Syamil, <strong>Joonhee Lim</strong>, Yongjae Lee, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>KSAE Autumn Conference 2026</div>
@@ -795,9 +960,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                Gradient-Space Combination of Imitation and Reinforcement Learning for Closed-Loop Post-Training of an End-to-End Driving Policy
-              </a>
+              Gradient-Space Combination of Imitation and Reinforcement Learning for Closed-Loop Post-Training of an End-to-End Driving Policy
             </div>
             <div class="pub-authors">Hailemichael Molla Gashaw, Abi Rahman Syamil, <strong>Joonhee Lim</strong>, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>KSAE Autumn Conference 2026</div>
@@ -807,9 +970,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12895556" target="_blank" rel="noopener noreferrer">
-                Trajectory Planning-based Reinforcement Learning Expert for Autonomous Driving
-              </a>
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12895556" target="_blank" rel="noopener noreferrer">Trajectory Planning-based Reinforcement Learning Expert for Autonomous Driving</a>
             </div>
             <div class="pub-authors">Yongjae Lee<sup>†</sup>, <strong>Joonhee Lim</strong><sup>†</sup>, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>KSAE Spring Conference 2026</div>
@@ -819,9 +980,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12895143" target="_blank" rel="noopener noreferrer">
-                Offline Reward-Guided Trajectory Scoring for Generate-Then-Select Planning in Autonomous Driving
-              </a>
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12895143" target="_blank" rel="noopener noreferrer">Offline Reward-Guided Trajectory Scoring for Generate-Then-Select Planning in Autonomous Driving</a>
             </div>
             <div class="pub-authors">Hailemichael Molla Gashaw<sup>†</sup>, Satyam Mishra<sup>†</sup>, <strong>Joonhee Lim</strong>, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>KSAE Spring Conference 2026</div>
@@ -831,9 +990,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12746438" target="_blank" rel="noopener noreferrer">
-                End-to-End Autonomous Driving Research Trends and Future Directions: Focused on Experimental Environments and Evaluation Methods
-              </a>
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12746438" target="_blank" rel="noopener noreferrer">End-to-End Autonomous Driving Research Trends and Future Directions: Focused on Experimental Environments and Evaluation Methods</a>
             </div>
             <div class="pub-authors">Yongjae Lee, Hanbin Jang, <strong>Joonhee Lim</strong>, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-journal">Journal</span>Transactions of KSAE 2026</div>
@@ -843,9 +1000,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12278787" target="_blank" rel="noopener noreferrer">
-                Scalable Learning Framework for Collision Avoidance and Mitigation System via Continual Reinforcement Learning
-              </a>
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12278787" target="_blank" rel="noopener noreferrer">Scalable Learning Framework for Collision Avoidance and Mitigation System via Continual Reinforcement Learning</a>
             </div>
             <div class="pub-authors"><strong>Joonhee Lim</strong>, Jangho Shin, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>KSAE Spring Conference 2025</div>
@@ -855,9 +1010,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12058986" target="_blank" rel="noopener noreferrer">
-                Conditional Multi-modal Prediction and Uncertainty-robust Cost Evaluation for Tree Policy Planning in Autonomous Driving
-              </a>
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12058986" target="_blank" rel="noopener noreferrer">Conditional Multi-modal Prediction and Uncertainty-robust Cost Evaluation for Tree Policy Planning in Autonomous Driving</a>
             </div>
             <div class="pub-authors">Hanbin Jang, <strong>Joonhee Lim</strong>, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-journal">Journal</span>Transactions of KSAE 2025</div>
@@ -867,9 +1020,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE12047090" target="_blank" rel="noopener noreferrer">
-                Collision Scenario Generation using Adversarial Driver Model
-              </a>
+              <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE12047090" target="_blank" rel="noopener noreferrer">Collision Scenario Generation using Adversarial Driver Model</a>
             </div>
             <div class="pub-authors"><strong>Joonhee Lim</strong>, Hanbin Jang, Jangho Shin, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>KSAE Autumn Conference 2024</div>
@@ -879,9 +1030,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11908950" target="_blank" rel="noopener noreferrer">
-                Self-supervised Pretraining of Point Cloud based on Masked Autoencoder for Mobile Robot Navigation
-              </a>
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11908950" target="_blank" rel="noopener noreferrer">Self-supervised Pretraining of Point Cloud based on Masked Autoencoder for Mobile Robot Navigation</a>
             </div>
             <div class="pub-authors">Kangchan Roh, <strong>Joonhee Lim</strong>, Byungjin Ko, and Taejoon Park</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>ICROS 2024</div>
@@ -891,9 +1040,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11491530" target="_blank" rel="noopener noreferrer">
-                Reinforcement Learning-based Trajectory Planning for Integrated Collision Avoidance and Mitigation System
-              </a>
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11491530" target="_blank" rel="noopener noreferrer">Reinforcement Learning-based Trajectory Planning for Integrated Collision Avoidance and Mitigation System</a>
             </div>
             <div class="pub-authors"><strong>Joonhee Lim</strong>, Kibeom Lee, and Dongsuk Kum</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>KSAE Spring Conference 2023</div>
@@ -903,9 +1050,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                Customized Unmanned Convenience Store System using Mobile Robot
-              </a>
+              Customized Unmanned Convenience Store System using Mobile Robot
             </div>
             <div class="pub-authors"><strong>Joonhee Lim</strong>, Juyeol Park, Minjae Kim, Seongtaek Lim, Kangchan Roh, Seonyoung Kim, and Taejoon Park</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>KRoC 2022</div>
@@ -915,9 +1060,7 @@
         <div class="pub-item-dom">
           <div class="pub-info">
             <div class="pub-title">
-              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10664509" target="_blank" rel="noopener noreferrer">
-                Learning of the Robot's Powder Grip Pose using Reinforcement Learning
-              </a>
+              <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10664509" target="_blank" rel="noopener noreferrer">Learning of the Robot's Powder Grip Pose using Reinforcement Learning</a>
             </div>
             <div class="pub-authors">Seunghwan Yu, Yoonki Hong, Bumsoo Jeong, <strong>Joonhee Lim</strong>, Jongwan Yoon, Byungjin Ko, and Taejoon Park</div>
             <div class="pub-venue"><span class="venue-badge badge-conf">Conference</span>KIIT Autumn Conference 2021</div>
@@ -956,7 +1099,7 @@
           <div class="tl-logo"><img src="logos/kaist_logo.gif" alt="kaist_logo"
               style="width:64px;height:64px;border-radius:10px;object-fit:cover;"></div>
           <div class="tl-body">
-            <a href="#" class="tl-org">KAIST</a>
+            <span class="tl-org">KAIST</span>
             <div class="tl-role">Ph.D. Candidate in Robotics</div>
             <div class="tl-period">Feb. 2024 – Present</div>
           </div>
@@ -965,7 +1108,7 @@
           <div class="tl-logo"><img src="logos/kaist_logo.gif" alt="kaist_logo"
               style="width:64px;height:64px;border-radius:10px;object-fit:cover;"></div>
           <div class="tl-body">
-            <a href="#" class="tl-org">KAIST</a>
+            <span class="tl-org">KAIST</span>
             <div class="tl-role">M.S. in Robotics <span style="color: var(--accent);">(Early Graduation)</span></div>
             <div class="tl-period">Aug. 2022 – Feb. 2024</div>
           </div>
@@ -974,7 +1117,7 @@
           <div class="tl-logo"><img src="logos/hyu_logo.png" alt="hyu_logo"
               style="width:64px;height:64px;border-radius:10px;object-fit:cover;transform:scale(1.5);"></div>
           <div class="tl-body">
-            <a href="#" class="tl-org">Hanyang University ERICA</a>
+            <span class="tl-org">Hanyang University ERICA</span>
             <div class="tl-role">B.S. in Robotics <span style="color: var(--accent);">(Early Graduation)</span></div>
             <div class="tl-period">Mar. 2019 – Aug. 2022</div>
           </div>
